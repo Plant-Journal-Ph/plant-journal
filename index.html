@@ -337,6 +337,10 @@ th,td{text-align:left;vertical-align:top;padding:10px 14px;border-bottom:1px das
 tr:last-child > td,tr:last-child > th{border-bottom:0}
 th{font-family:"Fredoka",sans-serif;font-weight:500;font-size:14px;color:var(--muted);background:var(--cream)}
 .kv th{width:30%;background:transparent;color:var(--accent-deep);font-size:15.5px}
+.bot-h{padding:8px 16px;background:var(--cream);border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);color:var(--accent-deep);font-size:16px}
+.box-title + .bot-h{border-top:0}
+.bot{table-layout:fixed}
+.bot-note{margin:0;padding:10px 16px 14px;border-top:1px dashed var(--line);font-size:13px;color:var(--muted)}
 .taxo{list-style:none;margin:0;padding:0}
 .taxo li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:15px}
 .taxo li:last-child{border-bottom:0}
@@ -830,6 +834,14 @@ footer .hand{font-size:21px;color:var(--ink)}
               <li>Shelton, H. M., &amp; Brewbaker, J. L. (1994). <i>Leucaena leucocephala</i>: The most widely used forage tree legume. In R. C. Gutteridge &amp; H. M. Shelton (Eds.), <i>Forage Tree Legumes in Tropical Agriculture</i>. CAB International.</li>
               <li>Matthews, D. M. (1914). <i>Ipil-ipil: A firewood and reforestation crop</i> (Forestry Bureau Bulletin No. 13). Bureau of Printing, Manila.</li>
               <li>Wikipedia contributors. (2026). <i>Clitoria ternatea</i> and <i>Leucaena leucocephala</i>. Wikipedia. <a href="https://en.wikipedia.org/wiki/Clitoria_ternatea" target="_blank" rel="noopener">Clitoria ternatea</a> · <a href="https://en.wikipedia.org/wiki/Leucaena_leucocephala" target="_blank" rel="noopener">Leucaena leucocephala</a></li>
+              <li>PROSEA. <i>Clitoria ternatea</i> and <i>Leucaena leucocephala</i>. Pl@ntUse. <a href="https://plantuse.plantnet.org/en/Clitoria_ternatea_(PROSEA)" target="_blank" rel="noopener">Clitoria ternatea</a> · <a href="https://plantuse.plantnet.org/en/Leucaena_leucocephala_(PROSEA)" target="_blank" rel="noopener">Leucaena leucocephala</a></li>
+              <li>National Parks Board, Singapore. <i>Flora &amp; Fauna Web</i>. <a href="https://www.nparks.gov.sg/florafaunaweb/flora/1/3/1372" target="_blank" rel="noopener">Clitoria ternatea</a> · <a href="https://www.nparks.gov.sg/florafaunaweb/flora/3/4/3471" target="_blank" rel="noopener">Leucaena leucocephala</a></li>
+              <li>Lucidcentral, EAFRINET weeds key. <i>Leucaena leucocephala</i>. <a href="https://keys.lucidcentral.org/keys/v3/eafrinet/weeds/key/weeds/Media/Html/Leucaena_leucocephala_(Leucaena).htm" target="_blank" rel="noopener">keys.lucidcentral.org</a></li>
+              <li>Trees and Shrubs Online. <i>Leucaena</i>. <a href="https://www.treesandshrubsonline.org/articles/leucaena/" target="_blank" rel="noopener">treesandshrubsonline.org</a></li>
+              <li>Watson, L., &amp; Dallwitz, M. J. <i>The families of flowering plants: Leguminosae</i>. <a href="https://www-archiv.fdm.uni-hamburg.de/b-online/delta/angio/www/legumino.htm" target="_blank" rel="noopener">DELTA</a></li>
+              <li>BrainKart. <i>Botanical description of Clitoria ternatea (Sangu pushpam)</i>. <a href="https://www.brainkart.com/article/Botanical-description-of-Clitoria-ternatea-(Sangu-pushpam)_32980/" target="_blank" rel="noopener">brainkart.com</a></li>
+              <li>Trees of Kerala Raj Bhavan. <i>Leucaena leucocephala (Lam.) de Wit</i>. <a href="https://tressofkeralarajbhavan.blogspot.com/p/100.html" target="_blank" rel="noopener">tressofkeralarajbhavan.blogspot.com</a></li>
+              <li>Wikipedia contributors. <i>Fabaceae</i> and <i>Mimosoideae</i>. Wikipedia. <a href="https://en.wikipedia.org/wiki/Fabaceae" target="_blank" rel="noopener">Fabaceae</a> · <a href="https://en.wikipedia.org/wiki/Mimosoideae" target="_blank" rel="noopener">Mimosoideae</a></li>
             </ol>
           </div>
         </div>
@@ -930,6 +942,39 @@ const PLANTS = {
       ["Fruit","Flat pod, 5–10 cm long (Stuart Xchange; Wikipedia says 5–7 cm), holding 6–10 seeds."],
       ["Seeds","Small, smooth and dark. Not edible."]
     ],
+    botany: [
+      ["roots & stem", [
+        ["Root type", "Branched taproot system, deep-rooted. (NParks lists it as fibrous.)"],
+        ["Stem type", "Aerial, herbaceous and weak; a twiner."],
+        ["Root specialization", "Root nodules that house nitrogen-fixing rhizobia."],
+        ["Stem specialization", "Twining stem for climbing; perennial woody rootstock."],
+      ]],
+      ["leaf", [
+        ["Leaf shape", "Leaflets elliptic to ovate or oblong, sometimes almost round. (Oguis et al. call them obovate.)"],
+        ["Leaf margin", "Entire."],
+        ["Leaf apex", "Acute, rounded (obtuse) or emarginate."],
+        ["Leaf base", "Acute to rounded."],
+        ["Leaf structure", "Compound: odd-pinnate (imparipinnate) with 5 or 7 leaflets; alternate, with stipules."],
+        ["Leaf venation", "Pinnate, netted (reticulate)."],
+      ]],
+      ["flower", [
+        ["Type of plant (sexuality)", "Hermaphroditic: every flower has both stamens and a pistil."],
+        ["Flower type (completeness of whorls)", "Complete: calyx, corolla, stamens and pistil are all present."],
+        ["Flower type (sexuality)", "Perfect (bisexual)."],
+        ["Flower symmetry", "Zygomorphic (bilateral)."],
+        ["Perianth fusion", "Calyx synsepalous (5 sepals, partly fused into a tube); corolla apopetalous (5 free petals)."],
+        ["Perianth type", "Distinct calyx and corolla; corolla papilionaceous (1 banner, 2 wings, 2 keel petals), descendingly imbricate. The flower is twisted so the banner is lowermost."],
+        ["Ovary position", "Superior (hypogynous flower)."],
+        ["Pistil type", "Simple: one carpel (monocarpellary), one locule."],
+        ["Placentation", "Marginal."],
+        ["Inflorescence and type", "No true cluster: flowers solitary, sometimes paired, in the leaf axils."],
+      ]],
+      ["fruit", [
+        ["Fruit type (origin)", "Simple fruit: from the single ovary of one flower."],
+        ["Fruit type (composition)", "True fruit: from the ovary alone, without accessory tissue.†"],
+        ["Fruit type (texture)", "Dry and dehiscent: a legume (pod) that splits open when dry."],
+      ]],
+    ],
     photos: [
       {f:"Butterfly pea plant (Clitoria ternatea).jpg", title:"habit", cap:"Flowers and leaves on the vine", author:"Mokkie", lic:"CC BY-SA 3.0"},
       {f:"Asian pigeonwings in Bhopal 04.jpg", title:"flower", cap:"The big blue standard petal up close", author:"Suyash Dwivedi", lic:"CC BY-SA 4.0"},
@@ -1020,9 +1065,42 @@ const PLANTS = {
       ["Habit","Shrub or small tree, up to about 8 m (Stuart Xchange). Some sources report 7–18 m."],
       ["Stem","Woody, branching trunk with greyish bark."],
       ["Leaves","Bipinnate and feathery, 15–25 cm long, with 8–16 pinnae that each hold 20–30 tiny leaflets (7–12 mm)."],
-      ["Flowers","Whitish to cream, round pompom heads 2–5 cm across, one per leaf axil."],
+      ["Flowers","Whitish to cream, round pompom heads 2–5 cm across, 1–3 per leaf axil."],
       ["Fruit","Flat, thin pods 12–18 cm long and 1.4–2 cm wide that turn brown when ripe, with 15–25 seeds each (Stuart Xchange; Wikipedia says up to 30)."],
       ["Seeds","Flat, glossy brown, 5–8 mm long, with a hard coat. That's why you soak them in hot water before sowing."]
+    ],
+    botany: [
+      ["roots & stem", [
+        ["Root type", "Taproot: seedlings form a single strong taproot. (NParks lists taproot and fibrous.)"],
+        ["Stem type", "Aerial and woody; shrub or tree, unarmed (no thorns)."],
+        ["Root specialization", "Root nodules with nitrogen-fixing bacteria."],
+        ["Stem specialization", "No modified stem reported in the sources we read."],
+      ]],
+      ["leaf", [
+        ["Leaf shape", "Leaflets linear-oblong to narrowly oblong or lanceolate."],
+        ["Leaf margin", "Entire, fringed with fine hairs (ciliate)."],
+        ["Leaf apex", "Acute, or with a very short point (short-apiculate)."],
+        ["Leaf base", "Slightly asymmetrical, wedge-shaped (cuneate)."],
+        ["Leaf structure", "Compound: bipinnate, even-pinnate, with 3–10 pairs of pinnae and 5–22 pairs of leaflets on each; alternate, with a gland on the leaf stalk."],
+        ["Leaf venation", "Pinnate, netted (reticulate); the veins of the small leaflets are hard to see."],
+      ]],
+      ["flower", [
+        ["Type of plant (sexuality)", "Mainly hermaphroditic. A few male-only flowers may grow at the base of a head, which makes such a plant andromonoecious."],
+        ["Flower type (completeness of whorls)", "Complete: calyx, corolla, stamens and pistil are all described.†"],
+        ["Flower type (sexuality)", "Perfect (bisexual), except for the occasional male-only flowers."],
+        ["Flower symmetry", "Actinomorphic (radial).*"],
+        ["Perianth fusion", "Calyx gamosepalous (a tube with 5 teeth); corolla polypetalous (5 free petals)."],
+        ["Perianth type", "Distinct calyx and corolla, both small and valvate* in bud. The 10 long, free stamens make the flower showy."],
+        ["Ovary position", "Superior; the ovary sits on a short stalk (stipitate)."],
+        ["Pistil type", "Simple: one carpel.*"],
+        ["Placentation", "Marginal.*"],
+        ["Inflorescence and type", "Head (capitulum): dense and globose, 1–3 in each leaf axil."],
+      ]],
+      ["fruit", [
+        ["Fruit type (origin)", "Simple fruit: from the single ovary of one flower."],
+        ["Fruit type (composition)", "True fruit: from the ovary alone, without accessory tissue.†"],
+        ["Fruit type (texture)", "Dry and dehiscent: a thin, flat legume (pod)."],
+      ]],
     ],
     photos: [
       {f:"Subabul tree, Mira-Bhayander.jpg", title:"habit", cap:"Ipil-ipil trees growing wild by the road", author:"Sanfy", lic:"CC BY-SA 4.0"},
@@ -1371,6 +1449,11 @@ function renderPlant(key){
       <div class="box">
         <div class="box-title"><span class="fl">✿</span>what it looks like</div>
         <table class="kv"><tbody>${p.morphology.map(m => `<tr><th scope="row">${m[0]}</th><td>${m[1]}</td></tr>`).join("")}</tbody></table>
+      </div>
+      <div class="box">
+        <div class="box-title"><span class="fl">✿</span>botanical description</div>
+        ${p.botany.map(g => `<h4 class="bot-h">${g[0].replace("&","&amp;")}</h4><table class="kv bot"><tbody>${g[1].map(r => `<tr><th scope="row">${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</tbody></table>`).join("")}
+        <p class="bot-note">Published traits of the species, not observations of our own plant.${JSON.stringify(p.botany).includes("*") ? " * Stated by the source for the family or subfamily." : ""} † Worked out from the published flower and fruit structure. Sources are on the references page.</p>
       </div>
     </div>
 
