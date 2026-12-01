@@ -337,10 +337,28 @@ th,td{text-align:left;vertical-align:top;padding:10px 14px;border-bottom:1px das
 tr:last-child > td,tr:last-child > th{border-bottom:0}
 th{font-family:"Fredoka",sans-serif;font-weight:500;font-size:14px;color:var(--muted);background:var(--cream)}
 .kv th{width:30%;background:transparent;color:var(--accent-deep);font-size:15.5px}
-.bot-h{padding:8px 16px;background:var(--cream);border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);color:var(--accent-deep);font-size:16px}
-.box-title + .bot-h{border-top:0}
-.bot{table-layout:fixed}
-.bot-note{margin:0;padding:10px 16px 14px;border-top:1px dashed var(--line);font-size:13px;color:var(--muted)}
+.bot{margin-top:34px}
+.bot-title{text-align:center;font-size:26px;color:var(--accent-deep);margin-bottom:34px}
+.bot-group{--t:#fff4d8;--d:#8a6420;--b:#ecd9ac;position:relative;padding:34px 18px 18px;border:1.5px solid var(--b);border-radius:26px;background:var(--t)}
+.bot-group + .bot-group{margin-top:42px}
+.bot-group.leaf{--t:#e9f5ea;--d:#356b41;--b:#c3dfc7}
+.bot-group.flower{--t:#eceefc;--d:#3d4ca3;--b:#cdd4f5}
+.theme-leaf .bot-group.flower{--t:#fdf3dc;--d:#80600f;--b:#ecdcae}
+.theme-leaf .bot-group.roots{--t:#f6ebe1;--d:#805434;--b:#e2cdba}
+.bot-group.fruit{--t:#fbe8ee;--d:#a04468;--b:#f0cbd8}
+.bot-head{position:absolute;top:-25px;left:18px;display:flex;align-items:center;gap:10px;padding:4px 20px 4px 5px;border-radius:999px;background:#fff;border:1.5px solid var(--b)}
+.bot-head h4{font-size:19px;color:var(--d)}
+.bot-ic{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:var(--t)}
+.bot-ic svg{width:31px;height:31px}
+.bot-tiles{display:flex;flex-wrap:wrap;gap:10px;margin:0}
+.bot-tile{flex:1 1 265px;padding:13px 16px 14px;border-radius:16px;background:#fff;transition:transform .25s cubic-bezier(.3,1.5,.5,1)}
+.roots .bot-tile{flex-basis:calc(50% - 10px)}
+.bot-tile:hover{transform:translateY(-3px)}
+.bot-tile dt{font-size:13px;color:var(--muted);line-height:1.3}
+.bot-tile dd{margin:2px 0 0}
+.bot-tile b{display:block;font-family:"Fredoka",sans-serif;font-weight:500;font-size:18.5px;line-height:1.25;color:var(--d)}
+.bot-tile span{display:block;margin-top:4px;font-size:14.5px;line-height:1.45;color:var(--ink)}
+.bot-note{margin:16px 4px 0;font-size:13px;color:var(--muted)}
 .taxo{list-style:none;margin:0;padding:0}
 .taxo li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:15px}
 .taxo li:last-child{border-bottom:0}
@@ -626,6 +644,8 @@ footer .hand{font-size:21px;color:var(--ink)}
   .log tr.empty{display:flex;justify-content:space-between;align-items:center;gap:10px}
   .log tr.empty td{padding:9px 14px;background:none}
   .kv th{width:36%}
+  .bot-group{padding:32px 12px 12px;border-radius:22px}
+  .bot-tile,.roots .bot-tile{flex-basis:100%;padding:11px 14px 12px}
   .hello h2{font-size:34px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -943,36 +963,36 @@ const PLANTS = {
       ["Seeds","Small, smooth and dark. Not edible."]
     ],
     botany: [
-      ["roots & stem", [
-        ["Root type", "Branched taproot system, deep-rooted. (NParks lists it as fibrous.)"],
-        ["Stem type", "Aerial, herbaceous and weak; a twiner."],
-        ["Root specialization", "Root nodules that house nitrogen-fixing rhizobia."],
-        ["Stem specialization", "Twining stem for climbing; perennial woody rootstock."],
+      ["roots", "roots & stem", [
+        ["Root type", "Taproot", "Branched and deep-rooted. NParks lists it as fibrous."],
+        ["Stem type", "Herbaceous twiner", "Aerial and weak."],
+        ["Root specialization", "Root nodules", "House nitrogen-fixing rhizobia."],
+        ["Stem specialization", "Twining stem", "For climbing. Grows from a perennial woody rootstock."],
       ]],
-      ["leaf", [
-        ["Leaf shape", "Leaflets elliptic to ovate or oblong, sometimes almost round. (Oguis et al. call them obovate.)"],
-        ["Leaf margin", "Entire."],
-        ["Leaf apex", "Acute, rounded (obtuse) or emarginate."],
-        ["Leaf base", "Acute to rounded."],
-        ["Leaf structure", "Compound: odd-pinnate (imparipinnate) with 5 or 7 leaflets; alternate, with stipules."],
-        ["Leaf venation", "Pinnate, netted (reticulate)."],
+      ["leaf", "leaf", [
+        ["Shape", "Elliptic to ovate", "Leaflets can also be oblong or almost round. Oguis et al. call them obovate."],
+        ["Margin", "Entire", "Smooth edge, no teeth."],
+        ["Apex", "Acute to rounded", "Rounded tips are also called obtuse. Can also be emarginate (notched)."],
+        ["Base", "Acute to rounded", ""],
+        ["Structure", "Odd-pinnate compound", "Imparipinnate, with 5 or 7 leaflets. Alternate, with stipules."],
+        ["Venation", "Pinnate, netted", "Reticulate veins."],
       ]],
-      ["flower", [
-        ["Type of plant (sexuality)", "Hermaphroditic: every flower has both stamens and a pistil."],
-        ["Flower type (completeness of whorls)", "Complete: calyx, corolla, stamens and pistil are all present."],
-        ["Flower type (sexuality)", "Perfect (bisexual)."],
-        ["Flower symmetry", "Zygomorphic (bilateral)."],
-        ["Perianth fusion", "Calyx synsepalous (5 sepals, partly fused into a tube); corolla apopetalous (5 free petals)."],
-        ["Perianth type", "Distinct calyx and corolla; corolla papilionaceous (1 banner, 2 wings, 2 keel petals), descendingly imbricate. The flower is twisted so the banner is lowermost."],
-        ["Ovary position", "Superior (hypogynous flower)."],
-        ["Pistil type", "Simple: one carpel (monocarpellary), one locule."],
-        ["Placentation", "Marginal."],
-        ["Inflorescence and type", "No true cluster: flowers solitary, sometimes paired, in the leaf axils."],
+      ["flower", "flower", [
+        ["Plant, by sexuality", "Hermaphroditic", "Every flower has both stamens and a pistil."],
+        ["Flower, by whorls", "Complete", "Calyx, corolla, stamens and pistil are all present."],
+        ["Flower, by sexuality", "Perfect", "Bisexual."],
+        ["Symmetry", "Zygomorphic", "Bilateral."],
+        ["Perianth fusion", "Synsepalous calyx, apopetalous corolla", "5 sepals partly fused into a tube; 5 free petals."],
+        ["Perianth type", "Papilionaceous corolla", "1 banner, 2 wings, 2 keel petals, descendingly imbricate. Distinct calyx and corolla. Twisted so the banner is lowermost."],
+        ["Ovary position", "Superior", "Hypogynous flower."],
+        ["Pistil type", "Simple", "One carpel (monocarpellary), one locule."],
+        ["Placentation", "Marginal", ""],
+        ["Inflorescence and type", "Solitary, axillary", "No true cluster. Flowers are sometimes paired."],
       ]],
-      ["fruit", [
-        ["Fruit type (origin)", "Simple fruit: from the single ovary of one flower."],
-        ["Fruit type (composition)", "True fruit: from the ovary alone, without accessory tissue.†"],
-        ["Fruit type (texture)", "Dry and dehiscent: a legume (pod) that splits open when dry."],
+      ["fruit", "fruit", [
+        ["Type, by origin", "Simple fruit", "From the single ovary of one flower."],
+        ["Type, by composition", "True fruit†", "From the ovary alone, without accessory tissue."],
+        ["Type, by texture", "Dry, dehiscent legume", "A pod that splits open when dry."],
       ]],
     ],
     photos: [
@@ -1070,36 +1090,36 @@ const PLANTS = {
       ["Seeds","Flat, glossy brown, 5–8 mm long, with a hard coat. That's why you soak them in hot water before sowing."]
     ],
     botany: [
-      ["roots & stem", [
-        ["Root type", "Taproot: seedlings form a single strong taproot. (NParks lists taproot and fibrous.)"],
-        ["Stem type", "Aerial and woody; shrub or tree, unarmed (no thorns)."],
-        ["Root specialization", "Root nodules with nitrogen-fixing bacteria."],
-        ["Stem specialization", "No modified stem reported in the sources we read."],
+      ["roots", "roots & stem", [
+        ["Root type", "Taproot", "Seedlings form a single strong taproot. NParks lists taproot and fibrous."],
+        ["Stem type", "Woody", "Aerial; shrub or tree, unarmed (no thorns)."],
+        ["Root specialization", "Root nodules", "With nitrogen-fixing bacteria."],
+        ["Stem specialization", "None reported", "No modified stem in the sources we read."],
       ]],
-      ["leaf", [
-        ["Leaf shape", "Leaflets linear-oblong to narrowly oblong or lanceolate."],
-        ["Leaf margin", "Entire, fringed with fine hairs (ciliate)."],
-        ["Leaf apex", "Acute, or with a very short point (short-apiculate)."],
-        ["Leaf base", "Slightly asymmetrical, wedge-shaped (cuneate)."],
-        ["Leaf structure", "Compound: bipinnate, even-pinnate, with 3–10 pairs of pinnae and 5–22 pairs of leaflets on each; alternate, with a gland on the leaf stalk."],
-        ["Leaf venation", "Pinnate, netted (reticulate); the veins of the small leaflets are hard to see."],
+      ["leaf", "leaf", [
+        ["Shape", "Linear-oblong to lanceolate", "Leaflets can also be narrowly oblong."],
+        ["Margin", "Entire, ciliate", "Smooth edge fringed with fine hairs."],
+        ["Apex", "Acute", "Or with a very short point (short-apiculate)."],
+        ["Base", "Cuneate", "Wedge-shaped, slightly asymmetrical."],
+        ["Structure", "Bipinnate compound", "Even-pinnate: 3–10 pairs of pinnae, each with 5–22 pairs of leaflets. Alternate, with a gland on the leaf stalk."],
+        ["Venation", "Pinnate, netted", "Reticulate. Veins of the small leaflets are hard to see."],
       ]],
-      ["flower", [
-        ["Type of plant (sexuality)", "Mainly hermaphroditic. A few male-only flowers may grow at the base of a head, which makes such a plant andromonoecious."],
-        ["Flower type (completeness of whorls)", "Complete: calyx, corolla, stamens and pistil are all described.†"],
-        ["Flower type (sexuality)", "Perfect (bisexual), except for the occasional male-only flowers."],
-        ["Flower symmetry", "Actinomorphic (radial).*"],
-        ["Perianth fusion", "Calyx gamosepalous (a tube with 5 teeth); corolla polypetalous (5 free petals)."],
-        ["Perianth type", "Distinct calyx and corolla, both small and valvate* in bud. The 10 long, free stamens make the flower showy."],
-        ["Ovary position", "Superior; the ovary sits on a short stalk (stipitate)."],
-        ["Pistil type", "Simple: one carpel.*"],
-        ["Placentation", "Marginal.*"],
-        ["Inflorescence and type", "Head (capitulum): dense and globose, 1–3 in each leaf axil."],
+      ["flower", "flower", [
+        ["Plant, by sexuality", "Mainly hermaphroditic", "A few male-only flowers may grow at the base of a head, which makes such a plant andromonoecious."],
+        ["Flower, by whorls", "Complete†", "Calyx, corolla, stamens and pistil are all described."],
+        ["Flower, by sexuality", "Perfect", "Bisexual, except for the occasional male-only flowers."],
+        ["Symmetry", "Actinomorphic*", "Radial."],
+        ["Perianth fusion", "Gamosepalous calyx, polypetalous corolla", "A calyx tube with 5 teeth; 5 free petals."],
+        ["Perianth type", "Distinct calyx and corolla", "Both small, and valvate* in bud. The 10 long, free stamens make the flower showy."],
+        ["Ovary position", "Superior", "Sits on a short stalk (stipitate)."],
+        ["Pistil type", "Simple*", "One carpel."],
+        ["Placentation", "Marginal*", ""],
+        ["Inflorescence and type", "Head (capitulum)", "Dense and globose, 1–3 in each leaf axil."],
       ]],
-      ["fruit", [
-        ["Fruit type (origin)", "Simple fruit: from the single ovary of one flower."],
-        ["Fruit type (composition)", "True fruit: from the ovary alone, without accessory tissue.†"],
-        ["Fruit type (texture)", "Dry and dehiscent: a thin, flat legume (pod)."],
+      ["fruit", "fruit", [
+        ["Type, by origin", "Simple fruit", "From the single ovary of one flower."],
+        ["Type, by composition", "True fruit†", "From the ovary alone, without accessory tissue."],
+        ["Type, by texture", "Dry, dehiscent legume", "A thin, flat pod."],
       ]],
     ],
     photos: [
@@ -1178,6 +1198,15 @@ const LICENSES = {
   "CC BY 4.0":"https://creativecommons.org/licenses/by/4.0/",
   "CC0":"https://creativecommons.org/publicdomain/zero/1.0/",
   "Public domain":"https://commons.wikimedia.org/wiki/Help:Public_domain"
+};
+/* drawings for the botanical description groups (original drawings) */
+const BOT_SVG = {
+  "roots": '<svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M24 20V6" stroke="#5e9a6b" stroke-width="3"/><path d="M24 12C16 12 13 8 12 4c7 0 11 3 12 8zM24 14c8 0 11-4 12-8-7 0-11 3-12 8z" fill="#a6d4ad" stroke="#5e9a6b" stroke-width="1.8"/><path d="M6 20h36" stroke="#a07a55" stroke-width="3"/><path d="M24 20v24M24 26c-4 1-8 4-10 9M24 26c4 1 8 4 10 9M24 34c-3 1-5 3-6 7M24 34c3 1 5 3 6 7" stroke="#a07a55" stroke-width="2.4"/><circle cx="18" cy="29" r="2.4" fill="#e79ab3"/><circle cx="31" cy="30" r="2.4" fill="#e79ab3"/></svg>',
+  "leaf-butterfly-pea": '<svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M24 45V12" stroke="#5e9a6b" stroke-width="2.4"/><g fill="#9bd0a6" stroke="#5e9a6b" stroke-width="1.8"><ellipse cx="24" cy="10" rx="6" ry="8.5"/><ellipse cx="13" cy="21" rx="5" ry="8.5" transform="rotate(-62 13 21)"/><ellipse cx="35" cy="21" rx="5" ry="8.5" transform="rotate(62 35 21)"/><ellipse cx="13" cy="34" rx="5" ry="8.5" transform="rotate(-62 13 34)"/><ellipse cx="35" cy="34" rx="5" ry="8.5" transform="rotate(62 35 34)"/></g></svg>',
+  "leaf-ipil-ipil": '<svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M24 46V8" stroke="#5e9a6b" stroke-width="2.4"/><g stroke="#86c393" stroke-width="8" stroke-dasharray="2 1.6" stroke-linecap="butt"><path d="M24 16 6 5M24 16 42 5M24 28 4 18M24 28 44 18M24 39 6 31M24 39 42 31"/></g><g stroke="#5e9a6b" stroke-width="1.3"><path d="M24 16 6 5M24 16 42 5M24 28 4 18M24 28 44 18M24 39 6 31M24 39 42 31"/></g></svg>',
+  "flower-butterfly-pea": '<svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M24 3c17 0 21 17 16 28-5 10-9 14-16 14S13 41 8 31C3 20 7 3 24 3z" fill="#6c80dc" stroke="#3d4ca3" stroke-width="2.2"/><path d="M24 14c7 0 9 9 6 17-2 5-10 5-12 0-3-8-1-17 6-17z" fill="#e4e8ff"/><ellipse cx="24" cy="29" rx="3.4" ry="6.5" fill="#ffd970"/></svg>',
+  "flower-ipil-ipil": '<svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><g stroke="#d9c88e" stroke-width="1.8"><path d="M24 24V3M24 24 34.5 5.8M24 24 42.2 13.5M24 24H45M24 24 42.2 34.5M24 24 34.5 42.2M24 24V45M24 24 13.5 42.2M24 24 5.8 34.5M24 24H3M24 24 5.8 13.5M24 24 13.5 5.8"/></g><g fill="#f2d98a"><circle cx="24" cy="4" r="2.4"/><circle cx="34" cy="6.7" r="2.4"/><circle cx="41.3" cy="14" r="2.4"/><circle cx="44" cy="24" r="2.4"/><circle cx="41.3" cy="34" r="2.4"/><circle cx="34" cy="41.3" r="2.4"/><circle cx="24" cy="44" r="2.4"/><circle cx="14" cy="41.3" r="2.4"/><circle cx="6.7" cy="34" r="2.4"/><circle cx="4" cy="24" r="2.4"/><circle cx="6.7" cy="14" r="2.4"/><circle cx="14" cy="6.7" r="2.4"/></g><circle cx="24" cy="24" r="10.5" fill="#fffdf2" stroke="#d9c88e" stroke-width="1.8"/></svg>',
+  "fruit": '<svg viewBox="0 0 48 48" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M5 41C4 24 20 6 42 5c2 17-15 35-37 36z" fill="#d9b986" stroke="#8a6440" stroke-width="2"/><g fill="#8a5a36"><ellipse cx="14" cy="32" rx="3" ry="4" transform="rotate(45 14 32)"/><ellipse cx="21" cy="25" rx="3.4" ry="4.4" transform="rotate(45 21 25)"/><ellipse cx="28" cy="18" rx="3.4" ry="4.4" transform="rotate(45 28 18)"/><ellipse cx="35" cy="11.5" rx="2.6" ry="3.4" transform="rotate(45 35 11.5)"/></g></svg>'
 };
 /* little drawings for each pest / problem card (original drawings) */
 const PEST_SVG = {
@@ -1450,11 +1479,14 @@ function renderPlant(key){
         <div class="box-title"><span class="fl">✿</span>what it looks like</div>
         <table class="kv"><tbody>${p.morphology.map(m => `<tr><th scope="row">${m[0]}</th><td>${m[1]}</td></tr>`).join("")}</tbody></table>
       </div>
-      <div class="box">
-        <div class="box-title"><span class="fl">✿</span>botanical description</div>
-        ${p.botany.map(g => `<h4 class="bot-h">${g[0].replace("&","&amp;")}</h4><table class="kv bot"><tbody>${g[1].map(r => `<tr><th scope="row">${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</tbody></table>`).join("")}
+      <section class="bot" aria-label="Botanical description">
+        <h3 class="bot-title">botanical description</h3>
+        ${p.botany.map(([kind, name, rows]) => `<div class="bot-group ${kind}">
+          <div class="bot-head"><span class="bot-ic" aria-hidden="true">${BOT_SVG[kind === "leaf" || kind === "flower" ? kind + "-" + key : kind]}</span><h4>${name.replace("&","&amp;")}</h4></div>
+          <dl class="bot-tiles">${rows.map(r => `<div class="bot-tile"><dt>${r[0]}</dt><dd><b>${r[1]}</b>${r[2] ? `<span>${r[2]}</span>` : ""}</dd></div>`).join("")}</dl>
+        </div>`).join("")}
         <p class="bot-note">Published traits of the species, not observations of our own plant.${JSON.stringify(p.botany).includes("*") ? " * Stated by the source for the family or subfamily." : ""} † Worked out from the published flower and fruit structure. Sources are on the references page.</p>
-      </div>
+      </section>
     </div>
 
     <div class="panel" role="tabpanel" id="${key}-panel-cultivation" aria-labelledby="${key}-tab-cultivation">
