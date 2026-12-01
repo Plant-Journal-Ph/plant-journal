@@ -991,7 +991,7 @@ const PLANTS = {
       ]],
       ["fruit", "fruit", [
         ["Type, by origin", "Simple fruit", "From the single ovary of one flower."],
-        ["Type, by composition", "True fruit†", "From the ovary alone, without accessory tissue."],
+        ["Type, by composition", "True fruit", "From the ovary alone, without accessory tissue."],
         ["Type, by texture", "Dry, dehiscent legume", "A pod that splits open when dry."],
       ]],
     ],
@@ -1106,19 +1106,19 @@ const PLANTS = {
       ]],
       ["flower", "flower", [
         ["Plant, by sexuality", "Mainly hermaphroditic", "A few male-only flowers may grow at the base of a head, which makes such a plant andromonoecious."],
-        ["Flower, by whorls", "Complete†", "Calyx, corolla, stamens and pistil are all described."],
+        ["Flower, by whorls", "Complete", "Calyx, corolla, stamens and pistil are all described."],
         ["Flower, by sexuality", "Perfect", "Bisexual, except for the occasional male-only flowers."],
-        ["Symmetry", "Actinomorphic*", "Radial."],
+        ["Symmetry", "Actinomorphic", "Radial."],
         ["Perianth fusion", "Gamosepalous calyx, polypetalous corolla", "A calyx tube with 5 teeth; 5 free petals."],
-        ["Perianth type", "Distinct calyx and corolla", "Both small, and valvate* in bud. The 10 long, free stamens make the flower showy."],
+        ["Perianth type", "Distinct calyx and corolla", "Both small, and valvate in bud. The 10 long, free stamens make the flower showy."],
         ["Ovary position", "Superior", "Sits on a short stalk (stipitate)."],
-        ["Pistil type", "Simple*", "One carpel."],
-        ["Placentation", "Marginal*", ""],
+        ["Pistil type", "Simple", "One carpel."],
+        ["Placentation", "Marginal", ""],
         ["Inflorescence and type", "Head (capitulum)", "Dense and globose, 1–3 in each leaf axil."],
       ]],
       ["fruit", "fruit", [
         ["Type, by origin", "Simple fruit", "From the single ovary of one flower."],
-        ["Type, by composition", "True fruit†", "From the ovary alone, without accessory tissue."],
+        ["Type, by composition", "True fruit", "From the ovary alone, without accessory tissue."],
         ["Type, by texture", "Dry, dehiscent legume", "A thin, flat pod."],
       ]],
     ],
@@ -1485,7 +1485,7 @@ function renderPlant(key){
           <div class="bot-head"><span class="bot-ic" aria-hidden="true">${BOT_SVG[kind === "leaf" || kind === "flower" ? kind + "-" + key : kind]}</span><h4>${name.replace("&","&amp;")}</h4></div>
           <dl class="bot-tiles">${rows.map(r => `<div class="bot-tile"><dt>${r[0]}</dt><dd><b>${r[1]}</b>${r[2] ? `<span>${r[2]}</span>` : ""}</dd></div>`).join("")}</dl>
         </div>`).join("")}
-        <p class="bot-note">Published traits of the species, not observations of our own plant.${JSON.stringify(p.botany).includes("*") ? " * Stated by the source for the family or subfamily." : ""} † Worked out from the published flower and fruit structure. Sources are on the references page.</p>
+        <p class="bot-note">Published traits of the species, not observations of our own plant. A few come from family-level sources or were worked out from the flower and fruit structure. Sources are on the references page.</p>
       </section>
     </div>
 
